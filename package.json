@@ -1,0 +1,11 @@
+{
+  "name": "midnight-zoomies",
+  "private": true,
+  "description": "A browser arcade game about a tabby, a swivel chair and a mall full of tuna.",
+  "repository": "github:dills122/midnight-zoomies",
+  "homepage": "https://dills122.github.io/midnight-zoomies/",
+  "scripts": {
+    "build": "node build.cjs",
+    "check": "node --check build.cjs && npm run build && node check.cjs"
+  }
+}

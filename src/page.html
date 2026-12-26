@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Shwimp’s Midnight Zoomies</title>
+<style>@@css@@</style></head>
+<body>
+<main aria-label="Shwimp’s Midnight Zoomies">
+<div id="track"></div>
+<div id="play" hidden>
+ <div id="hud">
+  <div class="stat count"><small>TOWERS</small><strong id="count">0 / 30</strong></div>
+  <div class="stat score"><small>SCORE</small><strong id="score">0</strong></div>
+  <div class="stat clock"><small>TIME</small><strong id="clock">60</strong></div>
+  <div class="stat chain"><small>COMBO</small><strong id="combo">×1</strong><i id="bar"></i></div>
+  <button id="pause" aria-label="Pause game"><svg viewBox="0 0 32 32"><path d="M11 6v20M21 6v20" stroke="white" stroke-width="6"/></svg></button>
+ </div>
+ <button id="dash"><i></i><span>⚡ DASH</span></button>
+ <div id="startTip"><b>WRECK 30 TUNA TOWERS!</b><span id="moveHelp"></span></div>
+ <div id="toast" hidden></div>
+</div>
+<section id="title">
+ <div id="launch">
+  <div id="best"></div>
+  <button class="big" id="start" disabled>LOADING…</button>
+  <div class="twins"><button class="small" id="classic">Classic</button><button class="small" id="help">How to play</button></div>
+ </div>
+ <button id="riders" hidden><img alt=""><span></span></button>
+ <button id="settings" aria-label="Sound settings"><svg viewBox="0 0 36 36"><path d="M3 13h7l10-9v28l-10-9H3z" fill="white"/><path d="M24 11q7 7 0 14M28 6q12 12 0 24" fill="none" stroke="white" stroke-width="3"/></svg></button>
+</section>
+<section id="screen" hidden><div id="sheet">
+ <div id="eyebrow"></div><h1></h1><div id="content"></div><div id="actions"></div>
+</div></section>
+</main>
+<audio id="tune" loop src="@@audio@@" preload="auto"></audio>
+<script>const art=@@art@@</script>
+<script>@@phaser@@</script>
+<script>@@script@@</script>
+<!-- @@notices@@ -->
+</body></html>
