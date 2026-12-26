@@ -1,6 +1,8 @@
 {
   "name": "midnight-zoomies",
+  "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "A browser arcade game about a tabby, a swivel chair and a mall full of tuna.",
   "repository": "github:dills122/midnight-zoomies",
   "homepage": "https://dills122.github.io/midnight-zoomies/",

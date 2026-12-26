@@ -2,7 +2,7 @@
 
 The mall is closed. Shwimp has found a rolling office chair. Catherine will be seeing the incident report.
 
-**[Play Midnight Zoomies](https://dills122.github.io/midnight-zoomies/)** · [Deployment status](https://github.com/dills122/midnight-zoomies/actions/workflows/pages.yml)
+**[Play Midnight Zoomies](https://dills122.github.io/midnight-zoomies/)** · [Download for offline play](https://github.com/dills122/midnight-zoomies/releases/latest/download/midnight-zoomies.html) · [Deployment status](https://github.com/dills122/midnight-zoomies/actions/workflows/pages.yml)
 
 [![Shwimp racing through the arcade past pinball bumpers, a cleaning bot and a runaway cart](docs/arcade.png)](https://dills122.github.io/midnight-zoomies/)
 
@@ -42,7 +42,11 @@ Your browser remembers discoveries and the last rider you picked when local stor
 - The cleaning bots telegraph their rush with a red line. A hit spins you around and breaks the combo. Dash into a bot to launch it into more towers. King Vac is worth 1,250 points.
 - Use **P**, **Escape** or the pause button for a break. The title screen and pause menu have separate music and sound-effect controls.
 
-## Build and play offline
+## Play offline
+
+Download [midnight-zoomies.html](https://github.com/dills122/midnight-zoomies/releases/latest/download/midnight-zoomies.html) and open it directly in a modern browser. All three floors, Classic mode, secret riders, artwork, music, fonts and license notices are included in the file.
+
+## Build from source
 
 Use Node.js 22 and npm. The project includes Phaser, both fonts, and all game assets. No API keys or external services are needed.
 
@@ -63,6 +67,6 @@ Open **dist/index.html** in a modern browser. You can copy this single file anyw
 
 [GitHub Actions](.github/workflows/pages.yml) runs the checks on pull requests to `main`. Pushes to `main` and manual runs on that branch also deploy `dist/` to GitHub Pages.
 
-## Credits and rights
+## License and credits
 
-See [NOTICE.md](NOTICE.md) for artwork and music credits and the separate licenses for Phaser, Jersey 10 and Nunito.
+The [MIT license](LICENSE) covers the original game code and build scripts. **Artwork, character designs, screenshots, music and dialogue are excluded.** See [NOTICE.md](NOTICE.md) for the asset terms, credits and separate licenses for Phaser, Jersey 10 and Nunito.

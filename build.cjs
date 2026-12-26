@@ -20,7 +20,7 @@ const bits = {
   script: ['audio', 'draw', 'game', 'mall', 'secrets', 'boot']
     .map((n) => text('src/' + n + '.js'))
     .join('\n;\n'),
-  notices: ['NOTICE.md', 'licenses/phaser.txt', 'licenses/nunito.txt', 'licenses/jersey.txt']
+  notices: ['NOTICE.md', 'LICENSE', 'licenses/phaser.txt', 'licenses/nunito.txt', 'licenses/jersey.txt']
     .map((file) => file + '\n\n' + text(file))
     .join('\n')
     .replaceAll('-->', '-- >'),
