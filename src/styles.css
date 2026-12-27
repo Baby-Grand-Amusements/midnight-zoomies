@@ -575,6 +575,7 @@ input {
 }
 #ranks:not(:empty) {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1cqw;
 }
 #ranks,
@@ -587,7 +588,7 @@ input {
   margin-top: 1.8cqw;
 }
 /* On a small stage the scoreboards scroll while the result and its buttons stay put. */
-@container (max-width: 560px) {
+@container (max-width: 570px) {
   #sheet:has(#ranks > *) #card {
     position: sticky;
     top: 0;
