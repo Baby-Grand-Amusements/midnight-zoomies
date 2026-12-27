@@ -603,6 +603,7 @@ input {
   padding: 0.6cqw 0.8cqw 0.9cqw;
   background: #2a1268;
   border-color: #775ad8;
+  transition: filter 0.09s, translate 0.09s, color 0.12s, background-color 0.12s, border-color 0.12s;
 }
 .wings button[aria-pressed='true'] {
   color: #1d0a44;
