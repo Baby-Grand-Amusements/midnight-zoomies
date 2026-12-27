@@ -275,6 +275,13 @@ button svg {
   box-shadow: 0 0 0 0.48cqw #150c35, 0.66cqw 1cqw #ec147e;
   animation: pop 0.16s ease-out;
 }
+/* Laid out, but not seen until its scores are in. */
+#screen.later {
+  visibility: hidden;
+}
+#screen.later #sheet {
+  animation: none;
+}
 @keyframes pop {
   from {
     scale: 0.84;
@@ -593,6 +600,12 @@ input {
     position: sticky;
     top: 0;
     align-self: start;
+  }
+}
+/* The smallest phones need the room for the scoreboard's tabs. */
+@container (max-width: 340px) {
+  #sheet:has(#ranks > *) {
+    grid-template-columns: 1fr 1fr;
   }
 }
 .wings {

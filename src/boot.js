@@ -68,7 +68,7 @@ window.addEventListener('keydown', (e) => {
     e.target.tagName !== 'BUTTON'
   ) {
     e.preventDefault()
-    if (chair) {
+    if (chair && !id('screen').classList.contains('later')) {
       unlock()
       if (mode === 'title') floors()
       else id('actions').firstChild.click()

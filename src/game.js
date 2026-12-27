@@ -61,6 +61,7 @@ function scoreBoard(slug, rows) {
 // ranks: scoreboards to show beside the panel's own text
 function panel(kicker, title, content, buttons, ranks = '') {
   resetInput()
+  id('screen').classList.remove('later')
   visible('screen', true)
   id('title').inert = id('play').inert = true
   id('eyebrow').textContent = kicker
@@ -80,6 +81,32 @@ function panel(kicker, title, content, buttons, ranks = '') {
       return b
     })
   )
+  id('actions').firstChild.focus({ preventScroll: true })
+}
+// Results open together with their scoreboard, so they wait for it. Never for long, and offline not at all.
+async function showWithScores(slug, posted) {
+  const shown = id('ranks').firstChild
+  id('screen').classList.add('later')
+  id('actions').firstChild.blur() // or a last dash would press it unseen
+  let stop
+  const drawn = new Promise((done) => {
+    let status, rows
+    const check = () => (status === 'local' || (status && rows)) && done()
+    stop = scores.watch(slug, { period: 'today', limit: 5 }, () => {
+      rows = true
+      check()
+    })
+    posted.then((result) => {
+      status = result.status
+      if (status === 'posted') rows = false // from before this score. The next ones are on their way.
+      check()
+    })
+  })
+  await Promise.race([drawn, new Promise((done) => setTimeout(done, 800))])
+  await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))
+  stop()
+  if (id('ranks').firstChild !== shown) return // something else has opened since
+  id('screen').classList.remove('later')
   id('actions').firstChild.focus({ preventScroll: true })
 }
 function home() {
@@ -234,9 +261,13 @@ function end() {
   mode = 'end'
   resetInput()
   const { slug } = stages[level]
-  run.finish({ [slug]: score })
+  const posted = run.finish({ [slug]: score })
   const ranks = '<score-entry game="midnight-zoomies"></score-entry>' + scoreBoard(slug, 5)
-  if (level) return floorEnd(ranks)
+  if (level) floorEnd(ranks)
+  else classicEnd(ranks)
+  showWithScores(slug, posted)
+}
+function classicEnd(ranks) {
   const best = score > cfg.best
   cfg.best = Math.max(cfg.best, score)
   cfg.most = Math.max(broken, cfg.most)
