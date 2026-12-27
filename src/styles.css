@@ -466,9 +466,6 @@ input {
 #sheet:has(.floors) #actions {
   margin-top: 1.7cqw;
 }
-#sheet:has(#actions button:nth-child(4)) {
-  width: 74%;
-}
 #riders {
   position: absolute;
   top: 1.35cqw;
@@ -562,4 +559,88 @@ input {
 }
 #sheet:has(.reveal) {
   background: radial-gradient(ellipse at 20% 55%, #8d248c, #351672 52%, #1e0b42);
+}
+/* The results share the sheet with the scoreboards. */
+#sheet:has(#ranks > *) {
+  width: 96%;
+  max-height: 65cqw;
+  padding: 2.2cqw 2.4cqw;
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 2.4cqw;
+  align-items: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+}
+#ranks:not(:empty) {
+  display: grid;
+  gap: 1cqw;
+}
+#ranks,
+#card {
+  min-width: 0;
+}
+#sheet:has(#ranks > *) #actions {
+  flex-wrap: wrap;
+  gap: 1.5cqw;
+  margin-top: 1.8cqw;
+}
+/* On a small stage the scoreboards scroll while the result and its buttons stay put. */
+@container (max-width: 560px) {
+  #sheet:has(#ranks > *) #card {
+    position: sticky;
+    top: 0;
+    align-self: start;
+  }
+}
+.wings {
+  display: grid;
+  gap: 1cqw;
+}
+.wings button {
+  font: italic 3.2cqw/1 Z;
+  padding: 0.6cqw 0.8cqw 0.9cqw;
+  background: #2a1268;
+  border-color: #775ad8;
+}
+.wings button[aria-pressed='true'] {
+  color: #1d0a44;
+  background: #ffda1c;
+  border-color: #fff8bd;
+}
+score-board,
+score-entry {
+  --score-font: N, sans-serif;
+  --score-size: max(2cqw, 12px);
+  --score-text: #fff;
+  --score-muted: #c3b4f5;
+  --score-surface: #1b0a44;
+  --score-line: #5a3fb0;
+  --score-accent: #37fff5;
+  --score-on-accent: #100c36;
+  --score-radius: 1cqw;
+  --score-gap: 1.1cqw;
+  text-align: left;
+}
+score-board::part(title) {
+  font: italic 3.2cqw/1 Z;
+  color: #ffea34;
+}
+score-board::part(rank),
+score-board::part(name),
+score-board::part(value) {
+  padding-block: 0.12em;
+}
+score-board::part(me) {
+  background: #4a2a9c;
+}
+score-entry::part(message) {
+  font-weight: 800;
+}
+/* Phones zoom in on anything smaller when it is tapped. */
+@media (pointer: coarse) {
+  score-entry::part(input) {
+    font-size: max(16px, 2cqw);
+  }
 }

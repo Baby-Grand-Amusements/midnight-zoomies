@@ -33,6 +33,9 @@ let time,
   trailTimer,
   record
 let GOAL = 30
+// The shared scoreboards. Offline, a run waits on this device and the game carries on as usual.
+const scores = ShwimpScores.create({ game: 'midnight-zoomies' })
+let run
 const id = (s) => document.getElementById(s)
 const pad = (n) => n.toLocaleString('en-US')
 const norm = (x, y) => Math.hypot(x, y)
@@ -50,13 +53,20 @@ function hidePanel() {
   visible('screen', false)
   id('title').inert = id('play').inert = false
 }
-function panel(kicker, title, content, buttons) {
+function scoreBoard(slug, rows) {
+  return (
+    '<score-board game="midnight-zoomies" board="' + slug + '" rows="' + rows + '"></score-board>'
+  )
+}
+// ranks: scoreboards to show beside the panel's own text
+function panel(kicker, title, content, buttons, ranks = '') {
   resetInput()
   visible('screen', true)
   id('title').inert = id('play').inert = true
   id('eyebrow').textContent = kicker
   $('h1').textContent = title
   id('content').innerHTML = content
+  id('ranks').innerHTML = ranks
   id('actions').replaceChildren(
     ...buttons.map(([label, action], i) => {
       const b = document.createElement('button')
@@ -212,6 +222,7 @@ function ready() {
 function start() {
   if (mode !== 'ready') return
   mode = 'run'
+  run = scores.start()
   visible('startTip', false)
   snd('boost')
   if (cfg.music) {
@@ -222,7 +233,10 @@ function start() {
 function end() {
   mode = 'end'
   resetInput()
-  if (level) return floorEnd()
+  const { slug } = stages[level]
+  run.finish({ [slug]: score })
+  const ranks = '<score-entry game="midnight-zoomies"></score-entry>' + scoreBoard(slug, 5)
+  if (level) return floorEnd(ranks)
   const best = score > cfg.best
   cfg.best = Math.max(cfg.best, score)
   cfg.most = Math.max(broken, cfg.most)
@@ -251,7 +265,8 @@ function end() {
     [
       ['PLAY AGAIN', ready],
       ['Title', home],
-    ]
+    ],
+    ranks
   )
 }
 function hud() {

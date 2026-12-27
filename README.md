@@ -42,13 +42,24 @@ Your browser remembers discoveries and the last rider you picked when local stor
 - The cleaning bots telegraph their rush with a red line. A hit spins you around and breaks the combo. Dash into a bot to launch it into more towers. King Vac is worth 1,250 points.
 - Use **P**, **Escape** or the pause button for a break. The title screen and pause menu have separate music and sound-effect controls.
 
+## High scores
+
+Every floor and Classic has a public scoreboard for today, this week and all time. Your results appear beside the top five, and **High scores** on the floor picker shows the top ten.
+
+- **A name is optional.** The game asks after your first round worth posting, never before you play. Choose **Skip** and the score stays on your device.
+- **Everyone can see your name and scores**, so don't use your full name. **Change name** on the results screen also lets you remove all your scores.
+- **One name works in every game** on this site that shares these scoreboards.
+- **The game plays the same without a connection.** Your own bests are always kept on your device. A round that started online and couldn't be posted is sent the next time you open the game, if that is within a day.
+
+The game contacts `scores.shwimp.dev` when it shows a scoreboard, starts a round or posts a score. If you choose a name, the service stores that name, your best scores, and your rounds from the last 7 days. It also keeps a scrambled fingerprint of your network and browser type for 30 days, to limit spam and to recognize you if you clear your browser. It never stores your network address.
+
 ## Play offline
 
-Download [midnight-zoomies.html](https://github.com/dills122/midnight-zoomies/releases/latest/download/midnight-zoomies.html) and open it directly in a modern browser. All three floors, Classic mode, secret riders, artwork, music, fonts and license notices are included in the file.
+Download [midnight-zoomies.html](https://github.com/dills122/midnight-zoomies/releases/latest/download/midnight-zoomies.html) and open it directly in a modern browser. All three floors, Classic mode, secret riders, artwork, music, fonts and license notices are included in the file. Only the public scoreboards need a connection.
 
 ## Build from source
 
-Use Node.js 22 and npm. The project includes Phaser, both fonts, and all game assets. No API keys or external services are needed.
+Use Node.js 22 and npm. The project includes Phaser, the scoreboard library, both fonts, and all game assets. No API keys or external services are needed.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -61,12 +72,13 @@ Open **dist/index.html** in a modern browser. You can copy this single file anyw
 
 - `src/page.html` and `src/styles.css` define the menus and controls around a 1200 × 800 Phaser canvas.
 - `src/boot.js` handles input and the frame loop. `src/game.js` handles steering, scoring, collisions and game states.
-- `src/mall.js` defines the floors and hazards. `src/secrets.js` handles discoveries and rider abilities.
+- `src/mall.js` defines the floors, hazards and the high score screen. `src/secrets.js` handles discoveries and rider abilities.
 - `src/draw.js` renders the game. `src/audio.js` controls the soundtrack and synthesizes effects.
+- `vendor/shwimp-scores.js` is a built copy of the scoreboard library, which has its own repository. To update it, run `npm run build` there and copy `dist/shwimp-scores.js` here. That repository's browser tests also play this game.
 - `build.cjs` packages the standalone HTML. `check.cjs` validates its scripts, embedded assets and notices.
 
 [GitHub Actions](.github/workflows/pages.yml) runs the checks on pull requests to `main`. Pushes to `main` and manual runs on that branch also deploy `dist/` to GitHub Pages.
 
 ## License and credits
 
-The [MIT license](LICENSE) covers the original game code and build scripts. **Artwork, character designs, screenshots, music and dialogue are excluded.** See [NOTICE.md](NOTICE.md) for the asset terms, credits and separate licenses for Phaser, Jersey 10 and Nunito.
+The [MIT license](LICENSE) covers the original game code and build scripts. **Artwork, character designs, screenshots, music and dialogue are excluded.** See [NOTICE.md](NOTICE.md) for the asset terms, credits and separate licenses for Phaser, shwimp-scores, Jersey 10 and Nunito.

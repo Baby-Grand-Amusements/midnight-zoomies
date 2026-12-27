@@ -15,8 +15,16 @@ for (const image of ['splash', 'chair', 'mall', 'food', 'arcade', 'catherine', '
 }
 assert.ok(html.includes('data:audio/mpeg;base64,'), 'Missing soundtrack')
 assert.equal(html.split('data:font/woff2;base64,').length - 1, 2, 'Missing fonts')
-for (const file of ['NOTICE.md', 'LICENSE', 'licenses/phaser.txt', 'licenses/nunito.txt', 'licenses/jersey.txt']) {
+assert.ok(scripts[2][1].includes(fs.readFileSync('vendor/shwimp-scores.js', 'utf8')), 'Missing scoreboards')
+for (const file of [
+  'NOTICE.md',
+  'LICENSE',
+  'licenses/phaser.txt',
+  'licenses/nunito.txt',
+  'licenses/jersey.txt',
+  'licenses/shwimp-scores.txt',
+]) {
   const notice = fs.readFileSync(file, 'utf8').replaceAll('-->', '-- >')
   assert.ok(html.includes(file + '\n\n' + notice), 'Missing embedded notice for ' + file)
 }
-console.log('Checked scripts, embedded artwork, audio, fonts and notices.')
+console.log('Checked scripts, embedded artwork, audio, fonts, scoreboards and notices.')

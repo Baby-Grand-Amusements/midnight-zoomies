@@ -17,10 +17,17 @@ const bits = {
   ),
   audio: data('skid.mp3', 'audio/mpeg'),
   phaser,
-  script: ['audio', 'draw', 'game', 'mall', 'secrets', 'boot']
-    .map((n) => text('src/' + n + '.js'))
+  script: ['vendor/shwimp-scores', ...['audio', 'draw', 'game', 'mall', 'secrets', 'boot'].map((n) => 'src/' + n)]
+    .map((n) => text(n + '.js'))
     .join('\n;\n'),
-  notices: ['NOTICE.md', 'LICENSE', 'licenses/phaser.txt', 'licenses/nunito.txt', 'licenses/jersey.txt']
+  notices: [
+    'NOTICE.md',
+    'LICENSE',
+    'licenses/phaser.txt',
+    'licenses/nunito.txt',
+    'licenses/jersey.txt',
+    'licenses/shwimp-scores.txt',
+  ]
     .map((file) => file + '\n\n' + text(file))
     .join('\n')
     .replaceAll('-->', '-- >'),

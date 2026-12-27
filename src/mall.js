@@ -1,7 +1,8 @@
 const stages = [
-  { name: 'Classic', seconds: 60, goal: 30, bots: [54, 38, 21], gold: 15 },
+  { name: 'Classic', slug: 'classic', seconds: 60, goal: 30, bots: [54, 38, 21], gold: 15 },
   {
     name: 'Cart Attack',
+    slug: 'cart-attack',
     bg: 'mall',
     prop: 'cart',
     tip: 'Dodge the orange lanes or dash into carts.',
@@ -13,6 +14,7 @@ const stages = [
   },
   {
     name: 'Soda Slide',
+    slug: 'soda-slide',
     bg: 'food',
     prop: 'soda',
     tip: 'Watch for carts! Dash through soda to avoid a skid.',
@@ -24,6 +26,7 @@ const stages = [
   },
   {
     name: 'Pinball Panic',
+    slug: 'pinball-panic',
     bg: 'arcade',
     prop: 'pad',
     tip: 'Bumpers join the mayhem. Dash to smash them!',
@@ -83,6 +86,7 @@ function floors() {
     .join('')
   panel('MALL RUN  ★  40 SECONDS EACH', 'PICK A FLOOR', '<div class="floors">' + cards + '</div>', [
     ['Back', home],
+    ['High scores', highScores],
   ])
   id('actions').firstChild.className = 'small'
   document.querySelectorAll('.floor').forEach((btn) => {
@@ -96,7 +100,35 @@ function floors() {
   })
   $('.floor').focus({ preventScroll: true })
 }
-function floorEnd() {
+function highScores() {
+  mode = 'scores'
+  const first = level || 1
+  const tabs = [1, 2, 3, 0]
+    .map((i) => '<button data-stage="' + i + '">' + stages[i].name + '</button>')
+    .join('')
+  panel(
+    'MOST WANTED BY MALL SECURITY',
+    'HIGH SCORES',
+    '<div class="wings" role="group" aria-label="Board">' + tabs + '</div>',
+    [['Back', floors]],
+    scoreBoard(stages[first].slug, 10)
+  )
+  id('actions').firstChild.className = 'small'
+  const buttons = document.querySelectorAll('.wings button')
+  const show = (i) => {
+    $('#ranks score-board').setAttribute('board', stages[i].slug)
+    buttons.forEach((b) => b.setAttribute('aria-pressed', Number(b.dataset.stage) === i))
+  }
+  buttons.forEach((b) => {
+    b.onclick = () => {
+      unlock()
+      snd()
+      show(Number(b.dataset.stage))
+    }
+  })
+  show(first)
+}
+function floorEnd(ranks) {
   const s = stages[level],
     rec = cfg.floors[level] || { score: 0, most: 0 },
     best = score > rec.score
@@ -133,7 +165,8 @@ function floorEnd() {
       ' / 3</strong></div></div><p>' +
       (goal ? 'Catherine: ' + s.report : GOAL - broken + ' more to clear! ' + s.tip) +
       '</p>',
-    buttons
+    buttons,
+    ranks
   )
 }
 function setupHazards() {

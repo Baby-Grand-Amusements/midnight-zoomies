@@ -58,6 +58,7 @@ window.addEventListener('keydown', (e) => {
     if (mode === 'run' || mode === 'ready') options()
     else if (mode === 'menu' || mode === 'pause') id('actions').firstChild.click()
     else if (mode === 'help' || mode === 'floors' || mode === 'riders') home()
+    else if (mode === 'scores') floors()
     return
   }
   if (
