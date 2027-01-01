@@ -2,9 +2,9 @@
 
 The mall is closed. Shwimp has found a rolling office chair. Catherine will be seeing the incident report.
 
-**[Play Midnight Zoomies](https://dills122.github.io/midnight-zoomies/)** · [Download for offline play](https://github.com/dills122/midnight-zoomies/releases/latest/download/midnight-zoomies.html) · [Deployment status](https://github.com/dills122/midnight-zoomies/actions/workflows/pages.yml)
+**[Play Midnight Zoomies](https://baby-grand-amusements.github.io/midnight-zoomies/)** · [Download for offline play](https://github.com/dills122/midnight-zoomies/releases/latest/download/midnight-zoomies.html) · [Deployment status](https://github.com/dills122/midnight-zoomies/actions/workflows/pages.yml)
 
-[![Shwimp racing through the arcade past pinball bumpers, a cleaning bot and a runaway cart](docs/arcade.png)](https://dills122.github.io/midnight-zoomies/)
+[![Shwimp racing through the arcade past pinball bumpers, a cleaning bot and a runaway cart](docs/arcade.png)](https://baby-grand-amusements.github.io/midnight-zoomies/)
 
 Roll into tuna towers, dodge cleaning bots and see how much trouble you can cause before closing time. A desktop or landscape tablet gives you more room to steer. The clock starts when you move.
 
